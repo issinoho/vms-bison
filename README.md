@@ -30,7 +30,7 @@ every compile and link test sent to VSI C on the node, and MMS builds the result
 
 ## Status
 
-**Released: [v3.8.2-vms2](https://github.com/issinoho/vms-bison/releases/tag/v3.8.2-vms2).**
+**Released: [v3.8.2-vms2](https://github.com/issinoho/vms-bison/releases/tag/v3.8.2-vms2). Next: v3.8.2-vms3** (output redirected to a file is written a record per line, not per character; `DECC$STDIO_CTX_EOL`).
 
 | | IA64 (OpenVMS V8.4-2L3, VSI C 7.4) | x86-64 (OpenVMS E9.2-4, VSI C 7.7) |
 |---|---|---|
@@ -38,7 +38,7 @@ every compile and link test sent to VSI C on the node, and MMS builds the result
 | Builds | yes | yes |
 | Smoke test: generate a parser (Bison runs m4), compile and run it (`2+3*4` = 14), a redirected `SYS$OUTPUT` gets no extra version, grammar error and missing m4 give error statuses | 8/8 | 8/8 |
 | Kit install (with the M4 kit), generate and run a parser from the kit, remove | clean | clean |
-| PCSI kit (`BISON`, `V3.8-2E2`, requires `M4`) | `ISSINOHO-I64VMS-BISON-V0308-2E2-1.PCSI` | `ISSINOHO-X86VMS-BISON-V0308-2E2-1.PCSI` |
+| PCSI kit (`BISON`, `V3.8-2E3`, requires `M4`) | `ISSINOHO-I64VMS-BISON-V0308-2E3-1.PCSI` (not built yet; vms2 kit is 2E2) | `ISSINOHO-X86VMS-BISON-V0308-2E3-1.PCSI` |
 
 ## Installing the kit
 
@@ -49,7 +49,7 @@ the release's `SHA256SUMS`. A kit downloaded through a non-VMS system loses its 
 format, so restore that first, then install it:
 
 ```
-$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-BISON-V0308-2E2-1.PCSI
+$ SET FILE/ATTRIBUTE=(RFM:FIX,LRL:8192,MRS:8192,RAT:NONE) ISSINOHO-*-BISON-V0308-2E3-1.PCSI
 $ PRODUCT INSTALL BISON /PRODUCER=ISSINOHO /SOURCE=dev:[dir]
 $ @BISON$ROOT:[000000]BISON$SETUP.COM
 $ bison --defines -o calc.c BISON$ROOT:[DOC]CALC.Y
