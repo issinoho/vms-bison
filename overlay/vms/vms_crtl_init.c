@@ -35,6 +35,11 @@ static const struct feature features[] = {
   { "DECC$UNIX_PATH_BEFORE_LOGNAME", 1 },
   /* Allow other processes to read files grep has open.  */
   { "DECC$FILE_SHARING", 1 },
+  /* Write a record per line on stdout and stderr, not per character: by
+     default the C RTL writes them unbuffered, one record per call, so
+     bison --version > file gives a file of one-character records when
+     SYS$OUTPUT is a file (PIPE ... > file, DEFINE/USER, batch log).  */
+  { "DECC$STDIO_CTX_EOL", 1 },
 };
 
 static void
